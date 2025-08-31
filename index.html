@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-top-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campaign Lab AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              // Light Theme
+              'bg-light': '#F3F4F6', // A light gray
+              'panel-light': 'rgba(255, 255, 255, 0.6)',
+              'border-light': '#D1D5DB', // A medium gray
+              'text-light-primary': '#1F2937', // A dark gray
+              'text-light-muted': '#6B7280', // A medium gray
+              
+              // Dark Theme (prefixed for clarity, used with 'dark:' utility)
+              'bg-dark-start': '#3D256D',
+              'bg-dark-end': '#1C163D',
+              'glass-bg-dark': 'rgba(255, 255, 255, 0.05)',
+              'glass-border-dark': 'rgba(255, 255, 255, 0.1)',
+              'text-dark-primary': '#FFFFFF',
+              'text-dark-muted': '#A09CB3',
+
+              'accent': '#6D5BEF',
+              'accent-hover': '#5848d7',
+
+              green: {
+                DEFAULT: '#34D399',
+              },
+              red: {
+                DEFAULT: '#F87171',
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            boxShadow: {
+              'accent-glow': '0 0 20px 5px rgba(109, 91, 239, 0.3)',
+            },
+            borderRadius: {
+              '2xl': '1rem',
+              '3xl': '1.5rem',
+            }
+          }
+        }
+      }
+    </script>
+    <script>
+      // Prevents flash of incorrect theme
+      if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.16.0"
+  }
+}
+</script>
+</head>
+  <body class="bg-bg-light dark:bg-bg-dark-end dark:bg-gradient-to-br dark:from-bg-dark-start dark:to-bg-dark-end text-text-light-primary dark:text-text-dark-primary font-sans">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
